@@ -133,6 +133,21 @@ services:
     networks:
       - agentvault
 
+  # MCP gateway — policy-enforcing proxy for Claude Code tool calls.
+  # Not a long-running service: Claude Code spawns it on-demand via `docker run`.
+  # Use `docker compose build mcp-gateway` to build the image, then run it with:
+  #   docker run --rm -i -e AV_API_KEY=... -e AV_TENANT_ID=... agentvault-mcp-gateway:latest
+  # Activated only when --profile gateway is passed; never starts with the default stack.
+  mcp-gateway:
+    build:
+      context: ..
+      dockerfile: bindings/mcp-gateway/Dockerfile
+    image: agentvault-mcp-gateway:latest
+    profiles:
+      - gateway
+    networks:
+      - agentvault
+
 volumes:
   postgres_data:
   clickhouse_data:

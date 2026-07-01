@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/data"],
+      "env": {}
+    }
+  },
+  "readTools": [
+    "filesystem__read_file",
+    "filesystem__list_directory",
+    "filesystem__get_file_info"
+  ],
+  "avServerUrl": "http://host.docker.internal:8080",
+  "avApiKey": "av_your_key_here",
+  "avTenantId": "your-tenant-uuid",
+  "avPolicyId": "",
+  "avFailOpen": false,
+  "avNatsUrl": "nats://host.docker.internal:4222",
+  "approvalPollIntervalMs": 3000,
+  "approvalTimeoutMs": 300000
+}

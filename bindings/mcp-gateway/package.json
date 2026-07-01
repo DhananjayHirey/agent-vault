@@ -1,0 +1,27 @@
+{
+  "name": "@agentvault/mcp-gateway",
+  "version": "0.1.0",
+  "description": "Policy-enforcing MCP proxy gateway for Agent Vault",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-gateway": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@agentvault/sdk": "file:../../crates/agentvault-node",
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
